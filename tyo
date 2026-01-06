@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAYZIS - Microfibres Premium Agadir</title>
+    <!-- Intégration de la police Google Fonts "Cairo" pour l'arabe -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Segoe+UI&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00aaff;
+            --secondary-color: #27ae60;
+            --text-color: #2c3e50;
+            --bg-gradient: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-color); 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background: var(--bg-gradient); 
+            direction: ltr;
+        }
+
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
+            position: relative;
+        }
+
+        /* Section Arabe avec la police Cairo */
+        .ar-section { 
+            direction: rtl; 
+            text-align: right; 
+            font-family: 'Cairo', sans-serif; 
+        }
+
+        h1 { text-align: center; color: var(--text-color); font-size: 2.5em; margin-bottom: 10px; }
+        p.subtitle { text-align: center; font-size: 1.2em; color: #666; margin-bottom: 40px; }
+
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            margin-top: 30px; 
+        }
+
+        .product-card { 
+            background: white; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 35px rgba(0,170,255,0.15); 
+        }
+
+        .product-image { 
+            width: 100%; 
+            height: 250px; 
+            object-fit: cover; 
+            background-color: #f0f0f0; /* Fallback si image charge pas */
+        }
+
+        .product-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; align-items: center; }
+        
+        .product-title { 
+            color: var(--primary-color); 
+            font-size: 1.4em; 
+            font-weight: 700; 
+            margin-bottom: 10px; 
+            text-align: center;
+        }
+
+        .price { font-size: 1.8em; color: var(--secondary-color); font-weight: 800; margin: 10px 0; }
+
+        .quantity-selector { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            margin: 20px 0; 
+        }
+
+        .qty-btn { 
+            background: #f1f3f5; 
+            color: #333; 
+            border: none; 
+            width: 35px; 
+            height: 35px; 
+            border-radius: 50%; 
+            font-size: 1.2em; 
+            cursor: pointer; 
+            transition: background 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qty-btn:hover { background: #e9ecef; color: var(--primary-color); }
+        .qty-display { font-size: 1.3em; font-weight: bold; min-width: 40px; text-align: center; }
+
+        .add-cart { 
+            background: linear-gradient(135deg, #00aaff, #0077cc); 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-size: 1.1em; 
+            font-weight: 600; 
+            cursor: pointer; 
+            width: 100%; 
+            margin-top: auto;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+
+        .add-cart:hover { 
+            transform: scale(1.02); 
+            box-shadow: 0 5px 15px rgba(0,170,255,0.3);
+        }
+
+        /* Langue Toggle */
+        .lang-toggle { 
+            display: flex; 
+            justify-content: flex-end; 
+            margin-bottom: 20px;
+        }
+        .lang-btn { 
+            background: transparent; 
+            color: #999; 
+            border: 2px solid #eee; 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            margin-left: 10px; 
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .lang-btn.active { 
+            background: var(--primary-color); 
+            color: white; 
+            border-color: var(--primary-color); 
+            box-shadow: 0 4px 10px rgba(0,170,255,0.3);
+        }
+
+        @media (max-width: 768px) { 
+            body { padding: 10px; } 
+            .container { padding: 20px 15px; } 
+            h1 { font-size: 1.8em; } 
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Sélecteur de langue -->
+        <div class="lang-toggle">
+            <button class="lang-btn active" onclick="showLang('fr')">🇫🇷 Français</button>
+            <button class="lang-btn" onclick="showLang('ar')">🇲🇦 العربية</button>
+        </div>
+
+        <!-- ================= VERSION FRANÇAISE ================= -->
+        <div id="fr-content">
+            <h1>Nos Produits Microfibres ZAYZIS</h1>
+            <p class="subtitle">
+                Qualité professionnelle pour votre voiture, le sport et la maison.
+            </p>
+
+            <div class="products-grid">
+                <!-- Produit 1 -->
+                <div class="product-card">
+                    <img src="microfibre-auto.jpg" alt="Microfibre ZAYZIS Auto" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">Pack Auto Premium</div>
+                        <div class="price">99 DH</div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-display" data-qty="1">1</span>
+                            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <button class="add-cart" onclick="orderWhatsApp(this)">
+                            <span>Commander sur WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produit 2 -->
+                <div class="product-card">
+                    <img src="microfibre-sport.jpg" alt="Microfibre ZAYZIS Sport" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">Serviette Sport & Fitness</div>
+                        <div class="price">89 DH</div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-display" data-qty="1">1</span>
+                            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <button class="add-cart" onclick="orderWhatsApp(this)">
+                            <span>Commander sur WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produit 3 -->
+                <div class="product-card">
+                    <img src="microfibre-multi.jpg" alt="Microfibre ZAYZIS Maison" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">Pack Multi-Usage Maison</div>
+                        <div class="price">79 DH</div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-display" data-qty="1">1</span>
+                            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <button class="add-cart" onclick="orderWhatsApp(this)">
+                            <span>Commander sur WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VERSION ARABE ================= -->
+        <div id="ar-content" class="ar-section" style="display: none;">
+            <h1>منتجات مايكروفايبر ZAYZIS</h1>
+            <p class="subtitle">
+                جودة عالية للسيارات، الرياضة والمنزل. أفضل اختيار في المغرب.
+            </p>
+
+            <div class="products-grid">
+                <!-- Produit 1 Arabe -->
+                <div class="product-card">
+                    <img src="microfibre-auto.jpg" alt="مايكروفايبر سيارات" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">باك سيارات بريميوم</div>
+                        <div class="price">99 درهم</div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-display" data-qty="1">1</span>
+                            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <button class="add-cart" onclick="orderWhatsApp(this)">
+                            <span>اطلب عبر واتساب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produit 2 Arabe -->
+                <div class="product-card">
+                    <img src="microfibre-sport.jpg" alt="منشفة رياضة" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">منشفة رياضة ولياقة</div>
+                        <div class="price">89 درهم</div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-display" data-qty="1">1</span>
+                            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <button class="add-cart" onclick="orderWhatsApp(this)">
+                            <span>اطلب عبر واتساب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Produit 3 Arabe -->
+                <div class="product-card">
+                    <img src="microfibre-multi.jpg" alt="مايكروفايبر منزل" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">باك متعدد الاستخدامات</div>
+                        <div class="price">79 درهم</div>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                            <span class="qty-display" data-qty="1">1</span>
+                            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+                        </div>
+                        <button class="add-cart" onclick="orderWhatsApp(this)">
+                            <span>اطلب عبر واتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === CONFIGURATION ===
+        // Remplace par ton numéro WhatsApp marocain (212...) sans le +
+        const PHONE_NUMBER = "212600000000"; 
+
+        function showLang(lang) {
+            const btns = document.querySelectorAll('.lang-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (lang === 'fr') {
+                document.getElementById('fr-content').style.display = 'block';
+                document.getElementById('ar-content').style.display = 'none';
+            } else {
+                document.getElementById('fr-content').style.display = 'none';
+                document.getElementById('ar-content').style.display = 'block';
+            }
+        }
+
+        function changeQty(btn, delta) {
+            const display = btn.parentElement.querySelector('.qty-display');
+            let qty = parseInt(display.dataset.qty) + delta;
+            if (qty < 1) qty = 1; // Minimum 1
+            display.dataset.qty = qty;
+            display.textContent = qty;
+        }
+
+        function orderWhatsApp(btn) {
+            const card = btn.closest('.product-card');
+            const title = card.querySelector('.product-title').innerText;
+            const price = card.querySelector('.price').innerText;
+            const qty = card.querySelector('.qty-display').dataset.qty;
+            
+            // Détection de la langue active
+            const isFrench = document.getElementById('fr-content').style.display !== 'none';
+            let message = "";
+
+            if (isFrench) {
+                message = `Bonjour ZAYZIS, je souhaite commander :\n\n📦 *Produit* : ${title}\n💰 *Prix* : ${price}\n🔢 *Quantité* : ${qty}\n\nMerci de me confirmer la livraison.`;
+            } else {
+                // Message en Darija/Arabe pour plus de proximité
+                message = `السلام عليكم ZAYZIS، بغيت نكوموندي :\n\n📦 *المنتج* : ${title}\n💰 *الثمن* : ${price}\n🔢 *العدد* : ${qty}\n\nشكرا.`;
+            }
+            
+            // Création du lien WhatsApp
+            const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+            
+            // Ouverture dans un nouvel onglet
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
